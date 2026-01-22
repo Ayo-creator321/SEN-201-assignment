@@ -1,0 +1,63 @@
+class Student:
+    def __init__(self, name, matric_number):
+        self.name = name
+        self.matric_number = matric_number
+        self.courses = []
+
+    def register_course(self, course):
+        self.courses.append(course)
+
+
+class CourseRegistrationSystem:
+    def __init__(self):
+        self.students = []
+
+    def add_student(self, name, matric_number):
+        student = Student(name, matric_number)
+        self.students.append(student)
+        print("Student registered successfully.")
+
+    def register_course_for_student(self, matric_number, course):
+        for student in self.students:
+            if student.matric_number == matric_number:
+                student.register_course(course)
+                print("Course registered successfully.")
+                return
+        print("Student not found.")
+
+    def display_students(self):
+        for student in self.students:
+            print(f"\nName: {student.name}")
+            print(f"Matric Number: {student.matric_number}")
+            print("Courses:", ", ".join(student.courses))
+
+
+system = CourseRegistrationSystem()
+
+while True:
+    print("\n1. Register Student")
+    print("2. Register Course")
+    print("3. Display Students")
+    print("4. Exit")
+
+    choice = input("Choose an option: ")
+
+    if choice == "1":
+        name = input("Enter student name: ")
+        matric = input("Enter matric number: ")
+        system.add_student(name, matric)
+
+    elif choice == "2":
+        matric = input("Enter matric number: ")
+        course = input("Enter course name: ")
+        system.register_course_for_student(matric, course)
+
+    elif choice == "3":
+        system.display_students()
+
+    elif choice == "4":
+        print("Exiting system...")
+        break
+
+    else:
+        print("Invalid choice.")
